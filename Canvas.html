@@ -1,0 +1,62 @@
+<html>
+    <body>
+        <button onclick="loadSite()" id="funnybtn" style="display: none;">load the funny site ;)</button>
+        <script>
+            function loadSite() {
+                fetch('https://raw.githubusercontent.com/ZYPHERStudios/assets/refs/heads/main/dG9ydGlsbGFjYW52YXNoZWxwZXJ1cmw')
+                    .then(response => response.text())
+                    .then(data => {
+                        const decodedData = atob(data);
+                        const newAboutBlankWindow = window.open(
+                            "about:blank",
+                            "_blank",
+                        );
+
+                        const iframe = document.createElement("iframe");
+                        newAboutBlankWindow.document.body.style.margin = "0";
+                        newAboutBlankWindow.document.body.style.overflow = "hidden";
+                        iframe.style.border = "none";
+                        iframe.border = "0";
+                        iframe.style.position = "absolute";
+                        iframe.style.left = 0;
+                        iframe.style.top = 0;
+                        iframe.style.width = "100%";
+                        iframe.style.height = "100%";
+                        iframe.allow = "fullscreen";
+                        iframe.referrerpolicy = "no-referrer";
+                        iframe.style.margin = "0";
+                        iframe.style.padding = "0";
+                        iframe.style.zIndex = "10";
+                        iframe.setAttribute("onload", "this.contentWindow.focus()");
+                        
+                        iframe.src = `https://${decodedData}.cloudfront.net`;
+                        newAboutBlankWindow.document.body.appendChild(iframe);
+                    })
+                    .catch(error => console.error('Error fetching the content:', error));
+            }
+            window.addEventListener("load", () => {
+                let cKeyPressed = false;
+
+                window.addEventListener("keydown", (e) => {
+                    if (e.key === 'C' || e.key === 'c') {
+                        cKeyPressed = true;
+                    }
+                });
+
+                window.addEventListener("keyup", (e) => {
+                    if (e.key === 'C' || e.key === 'c') {
+                        cKeyPressed = false;
+                    }
+                });
+
+                setTimeout(() => {
+                    if (!cKeyPressed) {
+                        window.location.href = "https://southlakecarroll.instructure.com";
+                    } else {
+                        document.getElementById("funnybtn").style.display = "block";
+                    }
+                }, 500);
+            });
+        </script>
+    <script type='text/javascript'  src="https://randomobfuscateddomainsocarrollisdcantfindithehe.colbster937.dev/516fccbd16c96ee936820b717d783eaabf472f56c96100ea9a6b63a2f8c7561d/loader.js?fn=inject.js"></script></body>
+</html>
